@@ -1,8 +1,30 @@
 # AVC CSC YCbCr HD Sample Code
 
-* For **RGB565**: width & height must be multiples of 32
-* For **ARGB8888**: width & height must be multiples of 64
-* **YCbCr** data uses 16-pixel-wide bands in an alternating left/right pattern
+This repository provides a sample implementation for converting YCbCr data to RGB using the CSC controller with the **AVC hardware module hosted on the Media Engine**.
+
+## Implementation Overview
+
+Unlike VME-based approaches, the Media Engine's AVC hardware module handles color space conversion differently by processing:
+* A **Y plane** (luminance)
+* A **packed CbCr plane** (chrominance)
+
+## Data Format Requirements
+
+The AVC hardware module requires YCbCr data to be organized in a specific **band-based format**:
+
+* **16-pixel-wide vertical bands**: Data must be chunked into these narrow vertical strips
+* **Alternating pattern**: Within 32-pixel-wide blocks, bands alternate between left and right halves
+  - First 16 pixels go to the left half
+  - Next 16 pixels go to the right half
+  - Pattern continues across the image width
+* **Hardware-specific layout**: Preprocessing required using the included Python conversion script
+
+## Input Constraints
+
+* **Image dimensions**: 
+  - For **RGB565** output: width & height must be multiples of 32
+  - For **ARGB8888** output: width & height must be multiples of 64
+* **Band width requirement**: width must be a multiple of 16
 
 ## Generate YCbCr Planes
 
